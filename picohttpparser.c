@@ -211,7 +211,6 @@ static const char *is_complete(const char *buf, const char *buf_end, size_t last
         CHECK_EOF();
         if (*buf == '\015') {
             ++buf;
-            CHECK_EOF();
             EXPECT_CHAR('\012');
             ++ret_cnt;
         } else if (*buf == '\012') {
@@ -225,9 +224,6 @@ static const char *is_complete(const char *buf, const char *buf_end, size_t last
             return buf;
         }
     }
-
-    *ret = -2;
-    return NULL;
 }
 
 #define PARSE_INT(valp_, mul_, min_, max_)                                                                                         \
