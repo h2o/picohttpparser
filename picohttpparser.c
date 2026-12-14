@@ -514,8 +514,9 @@ int phr_parse_headers(const char *buf_start, size_t len, struct phr_header *head
     *num_headers = 0;
 
     /* if last_len != 0, check if the response is complete (a fast countermeasure
-       against slowloris */
-    if (last_len != 0 && is_complete(buf, buf_end, last_len, &r) == NULL) {
+       against slowloris; skipped if the input starts with a line break, as is_complete cannot detect the end of an empty header
+       section, while parse_headers returns right away) */
+    if (last_len != 0 && !(len != 0 && (*buf == '\015' || *buf == '\012')) && is_complete(buf, buf_end, last_len, &r) == NULL) {
         return r;
     }
 

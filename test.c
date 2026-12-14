@@ -296,6 +296,12 @@ static void test_headers(void)
     ok(bufis(headers[1].name, headers[1].name_len, "Cookie"));
     ok(bufis(headers[1].value, headers[1].value_len, ""));
 
+    PARSE("\r\n", 0, 0, "empty");
+    ok(num_headers == 0);
+
+    PARSE("\r\n", 1, 0, "empty (slowloris)");
+    ok(num_headers == 0);
+
     PARSE("Host: example.com\r\nCookie: \r\n\r", 0, -2, "partial");
 
     PARSE("Host: e\7fample.com\r\nCookie: \r\n\r", 0, -1, "error");
