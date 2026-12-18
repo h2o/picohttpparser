@@ -205,6 +205,10 @@ FOUND_CTL:
 static const char *is_complete(const char *buf, const char *buf_end, size_t last_len, int *ret)
 {
     int ret_cnt = 0;
+    if (last_len > (size_t)(buf_end - buf)) {
+        *ret = -1;
+        return NULL;
+    }
     buf = last_len < 3 ? buf : buf + last_len - 3;
 
     while (1) {

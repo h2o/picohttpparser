@@ -155,6 +155,7 @@ static void test_request(void)
     ok(bufis(headers[0].value, headers[0].value_len, "a"));
 
     PARSE("GET   /   HTTP/1.0\r\n\r\n", 0, 0, "accept multiple spaces between tokens");
+    PARSE("GET / HTTP", 20, -1, "reject last_len > len");
 
 #undef PARSE
 }
@@ -264,6 +265,7 @@ static void test_response(void)
     ok(bufis(headers[0].value, headers[0].value_len, "b"));
 
     PARSE("HTTP/1.1   200   OK\r\n\r\n", 0, 0, "accept multiple spaces between tokens");
+    PARSE("HTTP/1.1 2", 20, -1, "reject last_len > len");
 
 #undef PARSE
 }
@@ -299,6 +301,7 @@ static void test_headers(void)
     PARSE("Host: example.com\r\nCookie: \r\n\r", 0, -2, "partial");
 
     PARSE("Host: e\7fample.com\r\nCookie: \r\n\r", 0, -1, "error");
+    PARSE("Host: a", 20, -1, "reject last_len > len");
 
 #undef PARSE
 }
